@@ -7,8 +7,8 @@ An e-commerce website for reselling shoes, built from scratch in **PHP** and **M
 | Lesson | What it adds | Status |
 |---|---|---|
 | 1 | Project setup, shared header/footer, shoe catalog | ✅ Done |
-| 2 | Products stored in a MySQL database (PDO) | ⏳ Next |
-| 3 | Product page and shopping cart (forms + sessions) | ⬜ |
+| 2 | Products stored in a MySQL database (PDO), brand filter | ✅ Done |
+| 3 | Product page and shopping cart (forms + sessions) | ⏳ Next |
 | 4 | Admin login and adding shoes with photo upload | ⬜ |
 | 5 | Checkout, orders and email confirmation | ⬜ |
 | 6 | Putting the site online | ⬜ |
@@ -17,29 +17,38 @@ Lesson notes are in [`docs/lessons`](docs/lessons).
 
 ## Run it locally
 
-1. Install [XAMPP](https://www.apachefriends.org/) and start **Apache**.
+1. Install [XAMPP](https://www.apachefriends.org/) and start **Apache** and **MySQL**.
 2. Put this folder inside `C:\xampp\htdocs\` (Windows) or `/Applications/XAMPP/htdocs/` (Mac).
-3. Open <http://localhost/shoe-store/> in your browser.
-
-Or, with PHP installed: run `php -S localhost:8000` in this folder and open <http://localhost:8000>.
+3. Create the database: open <http://localhost/phpmyadmin> → **Import** → choose `database/schema.sql` → **Import**.
+4. Copy `includes/db_config.example.php` to `includes/db_config.php` (the defaults match XAMPP).
+5. Open <http://localhost/shoe-store/> in your browser.
 
 ## Project structure
 
 ```
 shoe-store/
-├── index.php            # shop homepage (catalog)
+├── index.php                  # shop homepage (catalog + brand filter)
+├── database/
+│   └── schema.sql             # creates the database, table and starter shoes
 ├── includes/
-│   ├── config.php       # store name, currency
-│   ├── functions.php    # helpers: e(), format_price(), condition_label()
-│   ├── products.php     # product list (moves to a database in Lesson 2)
-│   ├── header.php       # top of every page
-│   └── footer.php       # bottom of every page
+│   ├── config.php             # store name, currency
+│   ├── db.php                 # PDO database connection
+│   ├── db_config.example.php  # template for your DB login (real one is git-ignored)
+│   ├── functions.php          # helpers: e(), format_price(), condition_label()
+│   ├── header.php             # top of every page
+│   └── footer.php             # bottom of every page
 ├── assets/
 │   ├── css/style.css
 │   └── images/
-└── docs/lessons/        # notes for each lesson
+└── docs/lessons/              # notes for each lesson
 ```
+
+## Security practices so far
+
+- All output escaped with `htmlspecialchars()` to prevent XSS
+- All visitor input sent to the database through PDO prepared statements to prevent SQL injection
+- Database credentials kept out of version control
 
 ## Tech
 
-PHP 8 · MySQL / MariaDB · HTML · CSS
+PHP 8 · MySQL / MariaDB (PDO) · HTML · CSS
