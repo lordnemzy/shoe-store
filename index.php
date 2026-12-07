@@ -1,10 +1,10 @@
 <?php
 // index.php: the home page / shop catalog.
-// Lesson 2: shoes now come from the MySQL database instead of an array.
+// Lesson 2: shoes come from the MySQL database.
+// Lesson 3: each card links to its own product page.
 
+require 'includes/init.php';      // session, settings, helpers, $pdo, cart
 $pageTitle = 'Shop';
-require 'includes/header.php';
-require 'includes/db.php';        // gives us $pdo, the database connection
 
 // --- Brand filter (?brand=Nike in the address bar) -------------------
 // $_GET holds values from the URL, just like $_POST holds form values (ch. 1.7).
@@ -13,7 +13,6 @@ $brand = trim($_GET['brand'] ?? '');
 if ($brand !== '') {
     // PREPARED STATEMENT: the ? is a placeholder. The value is sent separately,
     // so whatever someone types in the URL can never change our SQL.
-    // This is what protects you from "SQL injection" attacks.
     $stmt = $pdo->prepare('SELECT * FROM products WHERE brand = ? AND stock > 0 ORDER BY created_at DESC');
     $stmt->execute([$brand]);
 } else {
@@ -24,6 +23,8 @@ $products = $stmt->fetchAll();
 // All brands we stock, for the filter buttons.
 $brands = $pdo->query('SELECT DISTINCT brand FROM products WHERE stock > 0 ORDER BY brand')
               ->fetchAll(PDO::FETCH_COLUMN);
+
+require 'includes/header.php';
 ?>
 
 <section class="hero">
@@ -46,17 +47,17 @@ $brands = $pdo->query('SELECT DISTINCT brand FROM products WHERE stock > 0 ORDER
 
 <div class="grid">
     <?php foreach ($products as $shoe): ?>
-        <article class="card">
+        <a class="card" href="product.php?id=<?= (int) $shoe['id'] ?>">
             <img src="<?= e($shoe['image']) ?>" alt="<?= e($shoe['name']) ?>">
             <div class="card-body">
                 <p class="brand"><?= e($shoe['brand']) ?></p>
                 <h3><?= e($shoe['name']) ?></h3>
                 <p class="meta">
-                    EU <?= e(rtrim(rtrim($shoe['size'], '0'), '.')) ?> · <?= e(condition_label($shoe['condition'])) ?>
+                    EU <?= e(format_size($shoe['size'])) ?> · <?= e(condition_label($shoe['condition'])) ?>
                 </p>
                 <p class="price"><?= format_price($shoe['price']) ?></p>
             </div>
-        </article>
+        </a>
     <?php endforeach; ?>
 </div>
 

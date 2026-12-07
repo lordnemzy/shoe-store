@@ -22,6 +22,69 @@ function format_price($amount)
 }
 
 /**
+ * Show a shoe size without trailing zeros: 43.0 -> 43, 42.5 -> 42.5
+ */
+function format_size($size)
+{
+    return rtrim(rtrim((string) $size, '0'), '.');
+}
+
+/**
+ * Send the visitor to another page and stop this one.
+ * After handling a form we always redirect, so pressing Refresh
+ * doesn't submit the form a second time ("Post/Redirect/Get").
+ */
+function redirect($url)
+{
+    header('Location: ' . $url);
+    exit;
+}
+
+/**
+ * Flash messages: a one-time note saved in the session ("Added to cart!")
+ * that shows on the NEXT page and then disappears.
+ */
+function flash($message = null)
+{
+    if ($message !== null) {
+        $_SESSION['flash'] = $message;     // save it
+        return null;
+    }
+    $saved = $_SESSION['flash'] ?? null;   // read it once...
+    unset($_SESSION['flash']);             // ...then forget it
+    return $saved;
+}
+
+/**
+ * CSRF protection. Every form we build includes a secret token that only
+ * our own pages know. Without it, another website could trick a visitor's
+ * browser into submitting forms on our site.
+ */
+function csrf_token()
+{
+    if (empty($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf_token'];
+}
+
+/** The hidden <input> to put inside every POST form. */
+function csrf_field()
+{
+    return '<input type="hidden" name="csrf_token" value="' . e(csrf_token()) . '">';
+}
+
+/** Stop the request if the form's token doesn't match the session's. */
+function csrf_check()
+{
+    $sent = $_POST['csrf_token'] ?? '';
+    if (!hash_equals(csrf_token(), $sent)) {
+        http_response_code(400);
+        die('Your session expired. Please go back, refresh the page and try again.');
+    }
+}
+
+/**
  * Turn a condition code into a friendly label (ch. 1.3.5: if / elseif / else).
  */
 function condition_label($condition)
