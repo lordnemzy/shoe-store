@@ -30,6 +30,20 @@ function format_size($size)
 }
 
 /**
+ * Link to a CSS/JS file with its last-changed time on the end, e.g.
+ * assets/css/style.css?v=1733740000. Browsers keep ("cache") old copies of
+ * stylesheets; when the file changes, the ?v= number changes too, so the
+ * browser knows to download the new version instead of showing the old one.
+ * $prefix is '../' for pages inside the admin/ folder.
+ */
+function asset($path, $prefix = '')
+{
+    $file = __DIR__ . '/../' . $path;
+    $version = is_file($file) ? filemtime($file) : 0;
+    return $prefix . $path . '?v=' . $version;
+}
+
+/**
  * Send the visitor to another page and stop this one.
  * After handling a form we always redirect, so pressing Refresh
  * doesn't submit the form a second time ("Post/Redirect/Get").

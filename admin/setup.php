@@ -55,8 +55,9 @@ require '_header.php';
 
     <form method="post" class="stack">
         <?= csrf_field() ?>
-        <label>Username
-            <input type="text" name="username" value="<?= e($username) ?>" required autocomplete="username">
+        <label>Username <small>(3–50 letters, numbers or _ only. No spaces, dots or @)</small>
+            <input type="text" name="username" value="<?= e($username) ?>" required autocomplete="username"
+                   pattern="[A-Za-z0-9_]{3,50}" title="3–50 letters, numbers or underscores. No spaces, dots or @.">
         </label>
         <label>Password <small>(at least 10 characters)</small>
             <input type="password" name="password" required minlength="10" autocomplete="new-password">
