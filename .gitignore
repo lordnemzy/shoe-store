@@ -2,8 +2,8 @@
 includes/db_config.php
 .env
 
-# Uploaded product photos (added in Lesson 4)
-uploads/
+# Uploaded product photos (Lesson 4). The folder's .htaccess IS committed.
+uploads/products/
 
 # OS / editor junk
 .DS_Store

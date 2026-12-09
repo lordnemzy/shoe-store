@@ -28,6 +28,18 @@ CREATE TABLE products (
     created_at  TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+-- Lesson 4: store owners who can log in to /admin.
+-- IF NOT EXISTS: re-running this file never deletes your admin account.
+CREATE TABLE IF NOT EXISTS admins (
+    id              INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    username        VARCHAR(50)  NOT NULL UNIQUE,
+    password_hash   VARCHAR(255) NOT NULL,              -- from password_hash(), never the real password
+    failed_attempts INT UNSIGNED NOT NULL DEFAULT 0,    -- wrong passwords in a row
+    locked_until    DATETIME     NULL,                  -- set after too many wrong passwords
+    last_login_at   DATETIME     NULL,
+    created_at      TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
 INSERT INTO products (name, brand, size, `condition`, price, stock, description) VALUES
 ('Air Jordan 1 Retro High', 'Nike',        43, 'new',            185000, 1, 'Deadstock, original box and receipt.'),
 ('Yeezy Boost 350 V2',      'Adidas',      42, 'used-excellent', 140000, 1, 'Worn twice. No creases, clean soles.'),

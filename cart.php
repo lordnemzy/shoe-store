@@ -47,11 +47,13 @@ require 'includes/header.php';
         <tbody>
         <?php foreach ($cart['items'] as $item): ?>
             <tr>
-                <td class="cart-shoe">
-                    <img src="<?= e($item['image']) ?>" alt="">
-                    <div>
-                        <a href="product.php?id=<?= (int) $item['id'] ?>"><strong><?= e($item['name']) ?></strong></a>
-                        <small>EU <?= e(format_size($item['size'])) ?> · <?= e(condition_label($item['condition'])) ?></small>
+                <td>
+                    <div class="cart-shoe">
+                        <img src="<?= e($item['image']) ?>" alt="">
+                        <div>
+                            <a href="product.php?id=<?= (int) $item['id'] ?>"><strong><?= e($item['name']) ?></strong></a>
+                            <small>EU <?= e(format_size($item['size'])) ?> · <?= e(condition_label($item['condition'])) ?></small>
+                        </div>
                     </div>
                 </td>
                 <td data-label="Price"><?= format_price($item['price']) ?></td>

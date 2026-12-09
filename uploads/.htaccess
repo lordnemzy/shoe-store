@@ -1,0 +1,8 @@
+# Security: this folder holds uploaded photos only.
+# Even if someone sneaked a script in here, Apache refuses to run or serve it.
+<FilesMatch "\.(php\d?|phtml|phar|phps|pht|cgi|pl|py|sh|html?|svg)$">
+    Require all denied
+</FilesMatch>
+
+# Don't list the folder's contents.
+Options -Indexes
