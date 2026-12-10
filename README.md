@@ -22,7 +22,7 @@ Lesson notes are in [`docs/lessons`](docs/lessons). To put the store online, fol
 2. Put this folder inside `C:\xampp\htdocs\` (Windows) or `/Applications/XAMPP/htdocs/` (Mac).
 3. Create the database: open <http://localhost/phpmyadmin> → **Import** → choose `database/schema.sql` → **Import**.
 4. Copy `includes/db_config.example.php` to `includes/db_config.php` (the defaults match XAMPP).
-5. Set your bank details and delivery fee in `includes/config.php`. (Optional: copy `includes/env.example.php` to `env.php`; without it, local defaults are used.)
+5. Copy `includes/env.example.php` to `includes/env.php` and put your bank details there (it's git-ignored, so they never reach GitHub). Without it, local defaults and placeholders are used.
 6. Open <http://localhost/shoe-store/> in your browser.
 7. Open <http://localhost/shoe-store/admin/> to create your admin account and start adding shoes.
 

@@ -50,6 +50,9 @@ define('BASE_URL', 'https://www.yourdomain.com');
 define('FORCE_HTTPS', false);   // turn on in step 7
 define('MAIL_MODE', 'mail');
 define('STORE_EMAIL', 'orders@yourdomain.com');
+define('BANK_NAME', 'Your real bank');
+define('BANK_ACCOUNT_NAME', 'Your account name');
+define('BANK_ACCOUNT_NUMBER', '0123456789');
 ```
 
 ## 6. PHP version and email
