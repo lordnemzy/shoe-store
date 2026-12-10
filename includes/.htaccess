@@ -1,0 +1,3 @@
+# Lesson 6: nothing in includes/ is meant to be opened in a browser.
+# PHP pages include these files from the server side; visitors never need them directly.
+Require all denied

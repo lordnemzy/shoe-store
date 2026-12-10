@@ -25,6 +25,7 @@ $flashMessage = flash();
             <a href="orders.php">Orders</a>
             <a href="index.php">Products</a>
             <a href="product-form.php">+ Add shoe</a>
+            <a href="system.php">System check</a>
             <form method="post" action="logout.php" class="nav-form">
                 <?= csrf_field() ?>
                 <button type="submit">Log out (<?= e($_SESSION['admin_name']) ?>)</button>

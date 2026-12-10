@@ -54,6 +54,18 @@ function asset($path, $prefix = '')
 }
 
 /**
+ * Is this visit using HTTPS (the padlock)?
+ * Many hosts sit behind a "proxy" that handles HTTPS for them and then
+ * passes the visit on to PHP; that proxy says so in X-Forwarded-Proto.
+ */
+function is_https(): bool
+{
+    return (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || ($_SERVER['SERVER_PORT'] ?? null) == 443
+        || strtolower($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+}
+
+/**
  * Send the visitor to another page and stop this one.
  * After handling a form we always redirect, so pressing Refresh
  * doesn't submit the form a second time ("Post/Redirect/Get").

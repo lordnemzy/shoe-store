@@ -1,5 +1,6 @@
 # Secrets and local settings (database passwords etc.) — never commit these
 includes/db_config.php
+includes/env.php
 .env
 
 # Uploaded product photos (Lesson 4). The folder's .htaccess IS committed.
@@ -8,6 +9,9 @@ uploads/products/
 # Logged emails contain customer names, phones and addresses (Lesson 5).
 # Private data never goes on GitHub. The folder's .htaccess IS committed.
 storage/emails/
+
+# Error logs (Lesson 6) can contain file paths and customer details.
+storage/logs/
 
 # OS / editor junk
 .DS_Store

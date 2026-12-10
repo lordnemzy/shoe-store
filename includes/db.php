@@ -29,5 +29,6 @@ try {
 } catch (PDOException $ex) {
     // Log the real error for you, show a calm message to shoppers.
     error_log('Database connection failed: ' . $ex->getMessage());
+    http_response_code(503);   // 503 = "temporarily unavailable", so search engines retry later
     die('Sorry, the store is temporarily unavailable. Please try again shortly.');
 }
