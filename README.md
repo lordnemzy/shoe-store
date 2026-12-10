@@ -11,9 +11,10 @@ An e-commerce website for reselling shoes, built from scratch in **PHP** and **M
 | 3 | Product page and shopping cart (forms + sessions) | ✅ Done |
 | 4 | Admin login and adding shoes with photo upload | ✅ Done |
 | 5 | Checkout, orders and email confirmation | ✅ Done |
-| 6 | Putting the site online | ⏳ Next |
+| 6 | Production-ready: hidden errors, HTTPS, locked-down files, system check | ✅ Done |
+| 7 | Card payments with Paystack | ⏳ Next |
 
-Lesson notes are in [`docs/lessons`](docs/lessons).
+Lesson notes are in [`docs/lessons`](docs/lessons). To put the store online, follow [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
 ## Run it locally
 
@@ -21,7 +22,7 @@ Lesson notes are in [`docs/lessons`](docs/lessons).
 2. Put this folder inside `C:\xampp\htdocs\` (Windows) or `/Applications/XAMPP/htdocs/` (Mac).
 3. Create the database: open <http://localhost/phpmyadmin> → **Import** → choose `database/schema.sql` → **Import**.
 4. Copy `includes/db_config.example.php` to `includes/db_config.php` (the defaults match XAMPP).
-5. Set your bank details and delivery fee in `includes/config.php`.
+5. Set your bank details and delivery fee in `includes/config.php`. (Optional: copy `includes/env.example.php` to `env.php`; without it, local defaults are used.)
 6. Open <http://localhost/shoe-store/> in your browser.
 7. Open <http://localhost/shoe-store/admin/> to create your admin account and start adding shoes.
 
@@ -41,14 +42,17 @@ shoe-store/
 │   ├── login.php, logout.php  # admin sign in / out
 │   ├── index.php              # all shoes, edit / delete
 │   ├── orders.php, order.php  # orders list, order details + status
+│   ├── system.php             # ✓/✗ checklist for a live server
 │   └── product-form.php       # add or edit a shoe, with photo upload
 ├── database/
 │   ├── schema.sql             # full database for a fresh install
 │   ├── lesson-04-admins.sql   # adds the admins table to an existing install
 │   └── lesson-05-orders.sql   # adds the orders tables to an existing install
 ├── includes/
-│   ├── init.php               # starts the session, loads everything (required first)
-│   ├── config.php             # store name, currency
+│   ├── init.php               # loads settings, errors, HTTPS, session, everything (required first)
+│   ├── config.php             # store-wide settings (name, currency, bank details)
+│   ├── env.example.php        # template for per-machine settings (real env.php is git-ignored)
+│   ├── errors.php             # show errors locally; hide + log them in production
 │   ├── cart.php               # cart functions (session-based)
 │   ├── auth.php               # admin login, lockout, require_admin()
 │   ├── upload.php             # secure photo upload
@@ -66,7 +70,10 @@ shoe-store/
 │   └── .htaccess              # blocks scripts in the uploads folder (photos are git-ignored)
 ├── storage/
 │   └── .htaccess              # blocks browser access (logged emails are git-ignored)
-└── docs/lessons/              # notes for each lesson
+├── .htaccess                  # blocks private files/folders, security headers
+└── docs/
+    ├── DEPLOY.md              # how to put the store on a cPanel host
+    └── lessons/               # notes for each lesson
 ```
 
 ## Security practices so far
@@ -83,7 +90,11 @@ shoe-store/
 - Email addresses validated and subjects stripped of line breaks to prevent header injection
 - Order confirmation pages visible only to the buyer's session; random, unguessable order references
 - Customer data (logged emails) blocked from the web and kept out of version control
-- Database credentials kept out of version control
+- Production mode hides errors from visitors and logs them privately
+- HTTPS forced with HSTS; session cookie marked secure
+- Private folders, hidden files (including `.git`) and `.sql`/`.md` files blocked by Apache
+- Security headers: `nosniff`, `X-Frame-Options`, `Referrer-Policy`
+- Database credentials and per-machine settings kept out of version control
 
 ## Tech
 

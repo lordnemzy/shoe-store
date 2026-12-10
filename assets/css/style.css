@@ -218,4 +218,16 @@ input[type=email], input[type=tel] {
     .summary { position: static; order: -1; }
 }
 
+/* ---- Lesson 6: system check ---- */
+.checks td { vertical-align: top; }
+.checks td small { display: block; color: #777; margin-top: 2px; }
+.checks .mark { width: 44px; font-weight: 800; font-size: 1.1rem; text-align: center; }
+.checks tr.good .mark { color: #1b5e20; }
+.checks tr.warn .mark { color: #a66b00; }
+.checks tr.bad  .mark { color: #b00020; }
+.checks tr.bad td { background: #fff6f5; }
+.checks .fix { color: #8a1c13; }
+.checks tr.warn .fix { color: #7a5b00; }
+.checks td:last-child { text-align: left; }
+
 .site-footer { text-align: center; padding: 24px; color: #888; font-size: .85rem; }
