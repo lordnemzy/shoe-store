@@ -10,8 +10,8 @@ An e-commerce website for reselling shoes, built from scratch in **PHP** and **M
 | 2 | Products stored in a MySQL database (PDO), brand filter | ✅ Done |
 | 3 | Product page and shopping cart (forms + sessions) | ✅ Done |
 | 4 | Admin login and adding shoes with photo upload | ✅ Done |
-| 5 | Checkout, orders and email confirmation | ⏳ Next |
-| 6 | Putting the site online | ⬜ |
+| 5 | Checkout, orders and email confirmation | ✅ Done |
+| 6 | Putting the site online | ⏳ Next |
 
 Lesson notes are in [`docs/lessons`](docs/lessons).
 
@@ -21,8 +21,11 @@ Lesson notes are in [`docs/lessons`](docs/lessons).
 2. Put this folder inside `C:\xampp\htdocs\` (Windows) or `/Applications/XAMPP/htdocs/` (Mac).
 3. Create the database: open <http://localhost/phpmyadmin> → **Import** → choose `database/schema.sql` → **Import**.
 4. Copy `includes/db_config.example.php` to `includes/db_config.php` (the defaults match XAMPP).
-5. Open <http://localhost/shoe-store/> in your browser.
-6. Open <http://localhost/shoe-store/admin/> to create your admin account and start adding shoes.
+5. Set your bank details and delivery fee in `includes/config.php`.
+6. Open <http://localhost/shoe-store/> in your browser.
+7. Open <http://localhost/shoe-store/admin/> to create your admin account and start adding shoes.
+
+Upgrading an existing install? Import only the newer `database/lesson-XX-*.sql` files. They add tables without touching your products.
 
 ## Project structure
 
@@ -31,20 +34,26 @@ shoe-store/
 ├── index.php                  # shop homepage (catalog + brand filter)
 ├── product.php                # one shoe's page + add-to-cart form
 ├── cart.php                   # shopping cart
+├── checkout.php               # customer details + place order
+├── order-complete.php         # thank-you page (only the buyer can see it)
 ├── admin/
 │   ├── setup.php              # create the first admin account (works once)
 │   ├── login.php, logout.php  # admin sign in / out
 │   ├── index.php              # all shoes, edit / delete
+│   ├── orders.php, order.php  # orders list, order details + status
 │   └── product-form.php       # add or edit a shoe, with photo upload
 ├── database/
 │   ├── schema.sql             # full database for a fresh install
-│   └── lesson-04-admins.sql   # adds the admins table to an existing install
+│   ├── lesson-04-admins.sql   # adds the admins table to an existing install
+│   └── lesson-05-orders.sql   # adds the orders tables to an existing install
 ├── includes/
 │   ├── init.php               # starts the session, loads everything (required first)
 │   ├── config.php             # store name, currency
 │   ├── cart.php               # cart functions (session-based)
 │   ├── auth.php               # admin login, lockout, require_admin()
 │   ├── upload.php             # secure photo upload
+│   ├── orders.php             # place_order() transaction, order status
+│   ├── mailer.php             # confirmation emails (log locally, send when live)
 │   ├── db.php                 # PDO database connection
 │   ├── db_config.example.php  # template for your DB login (real one is git-ignored)
 │   ├── functions.php          # helpers: e(), format_price(), redirect(), flash(), CSRF
@@ -55,6 +64,8 @@ shoe-store/
 │   └── images/
 ├── uploads/
 │   └── .htaccess              # blocks scripts in the uploads folder (photos are git-ignored)
+├── storage/
+│   └── .htaccess              # blocks browser access (logged emails are git-ignored)
 └── docs/lessons/              # notes for each lesson
 ```
 
@@ -68,8 +79,12 @@ shoe-store/
 - Admin passwords hashed with bcrypt (`password_hash`), session ID regenerated on login
 - Account lockout after 5 wrong passwords; same error for unknown user and wrong password
 - Uploads checked by real content type and size, renamed randomly, stored where scripts can't run
+- Orders placed in a database transaction with row locks, so the last pair can never be sold twice
+- Email addresses validated and subjects stripped of line breaks to prevent header injection
+- Order confirmation pages visible only to the buyer's session; random, unguessable order references
+- Customer data (logged emails) blocked from the web and kept out of version control
 - Database credentials kept out of version control
 
 ## Tech
 
-PHP 8 · MySQL / MariaDB (PDO) · HTML · CSS
+PHP 8 · MySQL / MariaDB (PDO, transactions) · HTML · CSS
