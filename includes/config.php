@@ -39,10 +39,11 @@ date_default_timezone_set('Africa/Lagos');
 define('DELIVERY_FEE', 3000);              // flat delivery fee in Naira (0 for free delivery)
 
 // Shown to customers who choose bank transfer.
-// ⚠ Replace these with your real business account before taking real orders.
-define('BANK_NAME', 'Your Bank');
-define('BANK_ACCOUNT_NAME', 'SoleSwap Enterprises');
-define('BANK_ACCOUNT_NUMBER', '0000000000');
+// ⚠ Put your REAL account in includes/env.php, not here: this file goes to
+// GitHub (public), env.php doesn't. These placeholders are only the fallback.
+config_default('BANK_NAME', 'Your Bank');
+config_default('BANK_ACCOUNT_NAME', 'SoleSwap Enterprises');
+config_default('BANK_ACCOUNT_NUMBER', '0000000000');
 
 // --- Lesson 5: email (Cookbook ch. 3) --------------------------------------
 // 'log'  = save each email as a file in storage/emails/ (for your PC, where

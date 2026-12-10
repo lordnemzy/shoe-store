@@ -32,3 +32,9 @@ define('MAIL_MODE', 'log');
 // A real mailbox on YOUR domain once live, e.g. orders@yourdomain.com.
 // Emails "from" Gmail/Yahoo addresses sent by your host usually land in spam.
 define('STORE_EMAIL', 'orders@soleswap.example');
+
+// Your bank account, shown to customers who choose bank transfer.
+// Kept here (private) instead of config.php (public on GitHub).
+define('BANK_NAME', 'Your Bank');
+define('BANK_ACCOUNT_NAME', 'SoleSwap Enterprises');
+define('BANK_ACCOUNT_NUMBER', '0000000000');

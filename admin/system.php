@@ -90,7 +90,7 @@ $checks[] = check('Store email on your own domain', $isLive ? $storeDomain === $
 // --- Store details -------------------------------------------------------------------
 $checks[] = check('Bank details set', BANK_ACCOUNT_NUMBER !== '0000000000',
     BANK_ACCOUNT_NUMBER === '0000000000' ? 'still the placeholder 0000000000' : BANK_NAME . ' · ' . BANK_ACCOUNT_NUMBER,
-    'Put your real account in includes/config.php.');
+    'Put your real account in includes/env.php (BANK_NAME, BANK_ACCOUNT_NAME, BANK_ACCOUNT_NUMBER). Not config.php: that one is public on GitHub.');
 
 $failed   = count(array_filter($checks, fn($c) => $c['ok'] === false));
 $warnings = count(array_filter($checks, fn($c) => $c['ok'] === null));
