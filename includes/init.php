@@ -19,3 +19,5 @@ require_once __DIR__ . '/functions.php';
 require_once __DIR__ . '/db.php';      // gives us $pdo
 require_once __DIR__ . '/cart.php';
 require_once __DIR__ . '/auth.php';     // Lesson 4: admin login
+require_once __DIR__ . '/orders.php';   // Lesson 5: checkout and orders
+require_once __DIR__ . '/mailer.php';   // Lesson 5: emails

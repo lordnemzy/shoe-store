@@ -98,7 +98,7 @@ require 'includes/header.php';
         </form>
         <div>
             <a class="link" href="index.php">&larr; Keep shopping</a>
-            <button class="btn" disabled title="Checkout arrives in Lesson 5">Checkout (coming soon)</button>
+            <a class="btn" href="checkout.php">Checkout &rarr;</a>
         </div>
     </div>
 <?php endif; ?>

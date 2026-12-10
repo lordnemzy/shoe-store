@@ -22,6 +22,7 @@ $flashMessage = flash();
     <nav>
         <a href="../index.php" target="_blank">View shop ↗</a>
         <?php if (is_admin()): ?>
+            <a href="orders.php">Orders</a>
             <a href="index.php">Products</a>
             <a href="product-form.php">+ Add shoe</a>
             <form method="post" action="logout.php" class="nav-form">

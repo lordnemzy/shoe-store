@@ -30,6 +30,16 @@ function format_size($size)
 }
 
 /**
+ * Show a database date nicely (Cookbook ch. 4.3.3, the DateTime class).
+ * '2026-12-10 14:05:00' -> '10 Dec 2026, 14:05'
+ */
+function format_date($dbDate)
+{
+    $date = new DateTime($dbDate);          // reads the database format
+    return $date->format('j M Y, H:i');     // j = day, M = short month, H:i = 24h time
+}
+
+/**
  * Link to a CSS/JS file with its last-changed time on the end, e.g.
  * assets/css/style.css?v=1733740000. Browsers keep ("cache") old copies of
  * stylesheets; when the file changes, the ?v= number changes too, so the

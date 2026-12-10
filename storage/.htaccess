@@ -1,0 +1,3 @@
+# storage/ holds private files (logged emails with customer details).
+# Nobody may open anything in here through the browser.
+Require all denied

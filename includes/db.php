@@ -21,6 +21,11 @@ try {
             PDO::ATTR_EMULATE_PREPARES   => false,                  // use the database's real prepared statements
         ]
     );
+
+    // Lesson 5: make MySQL use the same clock as PHP (set in config.php).
+    // date('P') gives the offset, e.g. "+01:00" for Lagos. Without this,
+    // NOW() in MySQL could be hours off from the times PHP shows.
+    $pdo->exec("SET time_zone = '" . date('P') . "'");
 } catch (PDOException $ex) {
     // Log the real error for you, show a calm message to shoppers.
     error_log('Database connection failed: ' . $ex->getMessage());

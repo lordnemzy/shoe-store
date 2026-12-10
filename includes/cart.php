@@ -58,12 +58,18 @@ function cart_contents(PDO $pdo): array
 {
     $items = [];
     $total = 0;
+    $notes = [];   // Lesson 5: tell the shopper about anything we had to change
 
     foreach ($_SESSION['cart'] as $productId => $qty) {
         $product = find_product($pdo, (int) $productId);
         if (!$product || $product['stock'] < 1) {
             cart_remove((int) $productId);   // sold out or deleted since it was added
+            $notes[] = ($product['name'] ?? 'A shoe') . ' sold out and was removed from your cart.';
             continue;
+        }
+        if ($qty > $product['stock']) {
+            $_SESSION['cart'][$productId] = (int) $product['stock'];
+            $notes[] = "Only {$product['stock']} pair(s) of {$product['name']} left, so we lowered your quantity.";
         }
         $qty = min($qty, (int) $product['stock']);
         $product['qty']        = $qty;
@@ -72,7 +78,12 @@ function cart_contents(PDO $pdo): array
         $items[] = $product;
     }
 
-    return ['items' => $items, 'total' => $total];
+    if ($notes && empty($_SESSION['flash'])) {
+        flash('Sorry! ' . implode(' ', $notes));
+    }
+
+    // 'changed' tells checkout.php the cart isn't what the shopper last saw.
+    return ['items' => $items, 'total' => $total, 'changed' => (bool) $notes];
 }
 
 /** Look up one shoe by id with a prepared statement. Returns null if not found. */

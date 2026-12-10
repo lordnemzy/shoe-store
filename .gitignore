@@ -5,6 +5,10 @@ includes/db_config.php
 # Uploaded product photos (Lesson 4). The folder's .htaccess IS committed.
 uploads/products/
 
+# Logged emails contain customer names, phones and addresses (Lesson 5).
+# Private data never goes on GitHub. The folder's .htaccess IS committed.
+storage/emails/
+
 # OS / editor junk
 .DS_Store
 Thumbs.db
