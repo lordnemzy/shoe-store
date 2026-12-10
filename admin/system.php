@@ -104,7 +104,7 @@ require '_header.php';
         <h1>System check</h1>
         <p class="muted">
             <?= $failed ? "$failed problem(s) to fix" : 'No problems found' ?>
-            <?= $warnings ? " · $warnings thing(s) to do before going live" : '' ?>
+            <?= $warnings ? ' · ' . $warnings . ($isLive ? ' thing(s) to check' : ' thing(s) marked ! that only apply once the store is live') : '' ?>
         </p>
     </div>
 </div>
@@ -117,7 +117,9 @@ require '_header.php';
             <td>
                 <strong><?= e($c['label']) ?></strong>
                 <small><?= e($c['detail']) ?></small>
-                <?php if ($c['ok'] !== true && $c['fix']): ?>
+                <?php if ($c['ok'] === null && !$isLive): ?>
+                    <small class="fix">Nothing to do on your PC. On the live site: <?= e($c['fix']) ?></small>
+                <?php elseif ($c['ok'] !== true && $c['fix']): ?>
                     <small class="fix">How to fix: <?= e($c['fix']) ?></small>
                 <?php endif; ?>
             </td>
